@@ -62,11 +62,11 @@ Route::prefix('v1')->group(function () {
     // Match Routes
     Route::prefix('matches')->middleware('auth:sanctum')->group(function () {
         Route::get('/', [MatchController::class, 'index']);
-        Route::get('{match}', [MatchController::class, 'show']);
-        Route::post('{match}/unmatch', [MatchController::class, 'unmatch']);
         Route::get('conversations', [MatchController::class, 'conversations']);
         Route::get('count', [MatchController::class, 'count']);
         Route::get('new', [MatchController::class, 'newMatches']);
+        Route::get('{match}', [MatchController::class, 'show']);
+        Route::post('{match}/unmatch', [MatchController::class, 'unmatch']);
     });
 
     // Message Routes

@@ -1,58 +1,306 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Dating App Backend API
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
 </p>
 
-## About Laravel
+<p align="center">
+  <strong>Complete Laravel REST API for Modern Dating Applications</strong>
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This is a fully-featured Laravel backend API designed specifically for dating applications. It provides all the essential features needed to power a modern dating platform, from user authentication and profile management to real-time messaging and premium features.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Features
 
-## Learning Laravel
+### Authentication
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- User registration and login with email/password
+- JWT token-based authentication using Laravel Sanctum
+- Email verification and password reset functionality
+- Secure session management
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### User Profiles
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Complete profile management with photos
+- Bio, location, and preference settings
+- Photo upload with main photo selection
+- Age, gender, and distance-based discovery
+- Profile visit tracking
 
-## Agentic Development
+### Swiping & Matching
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Like, pass, and super like functionality
+- Automatic match creation on mutual likes
+- Swipe history and undo feature (within 24 hours)
+- Match management and conversation listing
+
+### Messaging
+
+- Real-time messaging between matched users
+- Read receipts and message status tracking
+- Conversation management
+- Message type support (text, images, GIFs)
+
+### Premium Features
+
+- Subscription management (monthly, yearly, lifetime)
+- Premium benefits: incognito mode, see who liked you
+- Profile boosts for increased visibility
+- Enhanced discovery features
+
+### Notifications
+
+- System notifications for matches, messages, profile views
+- Read/unread status management
+- User notification preferences
+- Real-time notification delivery
+
+### Visitor Tracking
+
+- Profile visit analytics
+- Visitor statistics and history
+- Anonymous browsing support
+
+### Boost Features
+
+- Profile boosts for 10x visibility
+- Super likes with daily limits
+- Boost history and status tracking
+
+## Tech Stack
+
+- **Backend Framework**: Laravel 13.x
+- **Authentication**: Laravel Sanctum
+- **Database**: MySQL with Eloquent ORM
+- **File Storage**: Laravel Storage
+- **Validation**: Laravel Validation
+- **API Documentation**: Comprehensive REST API
+
+## Requirements
+
+- PHP 8.3+
+- MySQL 8.0+
+- Composer
+- Laravel dependencies
+
+## Quick Start
+
+### 1. Clone and Install
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <repository-url>
+cd dating-backend
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Environment Setup
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Configure your `.env` file with database credentials:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=dating_backend
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+```
+
+### 3. Database Setup
+
+```bash
+php artisan migrate
+```
+
+### 4. Start the Server
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8001
+```
+
+The API will be available at `http://localhost:8001/api/v1`
+
+## API Documentation
+
+Complete API documentation is available in [API_DOCUMENTATION.md](./API_DOCUMENTATION.md)
+
+### Base URL
+
+```
+http://localhost:8001/api/v1
+```
+
+### Authentication
+
+All protected endpoints require a Bearer token:
+
+```
+Authorization: Bearer {token}
+```
+
+### Key Endpoints
+
+| Feature           | Endpoint                         | Method |
+| ----------------- | -------------------------------- | ------ |
+| Register          | `/auth/register`                 | POST   |
+| Login             | `/auth/login`                    | POST   |
+| Get Profile       | `/users/profile`                 | GET    |
+| Update Profile    | `/users/profile`                 | PUT    |
+| Upload Photo      | `/users/profile/photo`           | POST   |
+| Discover Users    | `/users/discover`                | GET    |
+| Swipe User        | `/swipes`                        | POST   |
+| Get Matches       | `/matches`                       | GET    |
+| Send Message      | `/messages/conversation/{match}` | POST   |
+| Get Notifications | `/notifications`                 | GET    |
+| Subscribe Premium | `/premium/subscribe`             | POST   |
+| Activate Boost    | `/boost/activate`                | POST   |
+
+## Database Schema
+
+The application uses 9 main tables:
+
+- **users** - User accounts and profiles
+- **photos** - User profile photos
+- **swipes** - User swipe actions
+- **dating_matches** - Matched user pairs
+- **messages** - Chat messages between matches
+- **notifications** - System notifications
+- **visitors** - Profile visit tracking
+- **boosts** - Profile boost history
+- **premium_subscriptions** - Premium subscription records
+
+## Development
+
+### Running Tests
+
+```bash
+php artisan test
+```
+
+### Code Style
+
+```bash
+php artisan pint
+```
+
+### Database Seeding
+
+```bash
+php artisan db:seed
+```
+
+## Project Structure
+
+```
+app/
+├── Http/Controllers/
+│   ├── Auth/
+│   ├── User/
+│   ├── Swipe/
+│   ├── Match/
+│   ├── Message/
+│   ├── Premium/
+│   ├── Notification/
+│   ├── Visitor/
+│   └── Boost/
+├── Models/
+└── ...
+
+database/
+├── migrations/
+└── seeders/
+
+routes/
+└── api.php
+
+storage/
+└── app/public/photos/
+```
+
+## Security Features
+
+- JWT token authentication
+- Input validation and sanitization
+- SQL injection prevention
+- XSS protection
+- CORS configuration
+- Rate limiting ready
+
+## Performance Optimizations
+
+- Database indexing on frequently queried columns
+- Efficient relationship loading
+- Optimized queries with proper joins
+- Image upload size limits
+- Pagination for large datasets
+
+## Frontend Integration
+
+This API is designed to work seamlessly with modern frontend frameworks:
+
+- React Native / React
+- Vue.js / Nuxt.js
+- Angular
+- Flutter
+- Swift/Kotlin native apps
+
+The API returns consistent JSON responses perfect for mobile and web applications.
+
+## Example Usage
+
+### Register a User
+
+```bash
+curl -X POST http://localhost:8001/api/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "birth_date": "1990-01-01",
+    "gender": "male"
+  }'
+```
+
+### Login
+
+```bash
+curl -X POST http://localhost:8001/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "john@example.com",
+    "password": "password123"
+  }'
+```
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Support
+
+For support and questions:
+
+- Check the [API Documentation](./API_DOCUMENTATION.md)
+- Review the code comments
+- Create an issue for bugs or feature requests
+
+---
+
+**Built with ❤️ using Laravel**
