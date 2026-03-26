@@ -12,16 +12,21 @@ use App\Http\Controllers\Visitor\VisitorController;
 use App\Http\Controllers\Boost\BoostController;
 use App\Http\Controllers\Match\MatchController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
+/**
+ * @OA\Info(
+ *     title="Dating App API",
+ *     version="1.0.0",
+ *     description="A comprehensive dating application API"
+ * )
+ *
+ * @OA\Server(
+ *     url="http://localhost:8001/api/v1"
+ * )
+ *
+ * @OA\PathItem(
+ *     path="/auth/register"
+ * )
+ */
 
 Route::prefix('v1')->group(function () {
     
